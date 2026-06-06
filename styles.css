@@ -155,9 +155,28 @@ html.js .rv.in{ opacity:1; transform:none; }
 .about-portrait{ position:relative; }
 /* editorial plate: framed, duotone, captioned like a monograph figure */
 .plate{ position:relative; border:1px solid var(--line-2); background:var(--paper-2); padding:10px; border-radius:4px; }
-.plate::after{ content:""; position:absolute; inset:10px; pointer-events:none; box-shadow:inset 0 0 0 1px rgba(26,23,20,.06); }
+.plate::after{ content:""; position:absolute; inset:10px; pointer-events:none; box-shadow:inset 0 0 0 1px rgba(26,23,20,.06); z-index:3; }
 .about-portrait image-slot{ width:100%; height:clamp(320px,38vw,440px); display:block; border-radius:2px; overflow:hidden;
-  filter:grayscale(1) contrast(1.06) brightness(.98); }
+  filter:grayscale(1) contrast(1.06) brightness(.98); transition:filter .6s var(--ease); }
+/* editorial at rest, real color on engage — keeps the monograph look but lets the photo breathe */
+.about-portrait:hover image-slot{ filter:grayscale(0) contrast(1.02) brightness(1); }
+@media (hover:none){ .about-portrait image-slot{ filter:grayscale(.25) contrast(1.03) brightness(.99); } }
+
+/* warm, on-theme loading shimmer — shown until the portrait finishes loading */
+.plate .shimmer{
+  position:absolute; inset:10px; border-radius:2px; z-index:2; pointer-events:none;
+  background:linear-gradient(100deg, var(--paper-2) 0%, var(--paper-3) 18%, var(--paper) 38%, var(--paper-3) 58%, var(--paper-2) 100%);
+  background-size:220% 100%; animation:plateShimmer 1.5s var(--ease) infinite;
+  opacity:1; transition:opacity .7s var(--ease);
+}
+.plate.is-loaded .shimmer{ opacity:0; }
+.plate image-slot{ opacity:0; transition:opacity .8s var(--ease), filter .6s var(--ease); }
+.plate.is-loaded image-slot{ opacity:1; }
+@keyframes plateShimmer{ from{ background-position:140% 0; } to{ background-position:-40% 0; } }
+@media (prefers-reduced-motion:reduce){
+  .plate .shimmer{ animation:none; }
+  .plate image-slot{ transition:filter .6s var(--ease); }
+}
 .about-portrait .platebar{ display:flex; justify-content:space-between; align-items:baseline; margin-top:12px; font-family:var(--mono); font-size:11px; color:var(--ink-3); letter-spacing:.06em; }
 .about-portrait .platebar .pl{ color:var(--cobalt); }
 .about-copy p{ font-size:clamp(18px,2.1vw,23px); line-height:1.6; color:var(--ink); margin-bottom:22px; max-width:46ch; }
@@ -203,7 +222,10 @@ html.js .rv.in{ opacity:1; transform:none; }
 .theme .tname{ font-family:var(--display); font-weight:600; letter-spacing:-.02em; font-size:clamp(24px,4vw,46px); line-height:1; transition:color .3s, transform .4s var(--ease); }
 .theme .tdesc{ font-size:15px; color:var(--ink-2); text-align:right; max-width:30ch; justify-self:end; }
 .theme:hover .tname{ color:var(--cobalt); transform:translateX(10px); }
-@media (max-width:680px){ .theme{ grid-template-columns:auto 1fr; } .theme .tdesc{ display:none; } }
+@media (max-width:680px){
+  .theme{ grid-template-columns:auto 1fr; row-gap:12px; align-items:baseline; }
+  .theme .tdesc{ display:block; grid-column:2; justify-self:start; text-align:left; max-width:46ch; font-size:14.5px; line-height:1.5; }
+}
 
 /* ---------- work / the index ---------- */
 .work-list{ border-top:1px solid var(--line); }

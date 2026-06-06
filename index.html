@@ -68,8 +68,9 @@
     <div class="about">
       <div class="about-grid">
         <div class="about-portrait rv">
-          <div class="plate">
-            <image-slot id="portrait" shape="rect" placeholder="Drop a portrait"></image-slot>
+          <div class="plate is-loading" id="portraitPlate">
+            <image-slot id="portrait" shape="rect" placeholder="Drop a portrait" src="https://avatars.githubusercontent.com/u/125147942?v=4"></image-slot>
+            <div class="shimmer" aria-hidden="true"></div>
           </div>
           <div class="platebar"><span class="pl">Fig. 01</span><span>Rohit Patil · Pune, IN</span></div>
         </div>
@@ -97,28 +98,33 @@
     <div class="themes rv">
       <div class="theme">
         <span class="tnum">a.</span>
-        <span class="tname">Memory</span>
-        <span class="tdesc">Structured, decaying, human-like memory for AI.</span>
+        <span class="tname">Operate</span>
+        <span class="tdesc">The harness: planning, tool-use loops and long-horizon execution that recovers from failure.</span>
       </div>
       <div class="theme">
         <span class="tnum">b.</span>
-        <span class="tname">Agents</span>
-        <span class="tdesc">Orchestrating tools for long-horizon, autonomous work.</span>
+        <span class="tname">Know</span>
+        <span class="tdesc">Context engineering — the right information at the right moment. Where memory, retrieval and graphs live.</span>
       </div>
       <div class="theme">
         <span class="tnum">c.</span>
-        <span class="tname">Knowledge Graphs</span>
-        <span class="tdesc">Structure that mirrors how people actually think.</span>
+        <span class="tname">Act</span>
+        <span class="tdesc">Tool &amp; protocol design (MCP) — how an agent reaches out and changes the world.</span>
       </div>
       <div class="theme">
         <span class="tnum">d.</span>
-        <span class="tname">Model Context Protocol</span>
-        <span class="tdesc">The connective tissue between models and tools.</span>
+        <span class="tname">Hold up</span>
+        <span class="tdesc">Evaluation and reliability — the same answer on the hundredth run as the first.</span>
       </div>
       <div class="theme">
         <span class="tnum">e.</span>
-        <span class="tname">Pipelines</span>
-        <span class="tdesc">Quiet, reliable orchestration in production.</span>
+        <span class="tname">Compound</span>
+        <span class="tdesc">The system learns from itself — each run's outcomes distilled back into the context that drives the next.</span>
+      </div>
+      <div class="theme">
+        <span class="tnum">f.</span>
+        <span class="tname">Restraint</span>
+        <span class="tdesc">Power isn't the point — appropriateness is. Lean cost and latency, real guardrails, a human kept in the loop.</span>
       </div>
     </div>
   </div>
@@ -130,9 +136,9 @@
     <div class="numbers rv">
       <div class="nk">A rough tally, so far</div>
       <div class="num-grid">
-        <div class="num-cell"><div class="big">50<em>+</em></div><div class="lb">MCP servers built</div></div>
-        <div class="num-cell"><div class="big">50<em>+</em></div><div class="lb">AI agents shipped</div></div>
-        <div class="num-cell"><div class="big">100<em>+</em></div><div class="lb">Production pipelines</div></div>
+        <div class="num-cell"><div class="big">20<em>+</em></div><div class="lb">MCP servers built</div></div>
+        <div class="num-cell"><div class="big">30<em>+</em></div><div class="lb">AI agents built</div></div>
+        <div class="num-cell"><div class="big">50<em>+</em></div><div class="lb">GenAI pipelines</div></div>
         <div class="num-cell"><div class="big">2<em>+</em></div><div class="lb">Years, and counting</div></div>
       </div>
     </div>
@@ -167,7 +173,7 @@
               <li><span><strong>Mix and match</strong> — OpenAI, Anthropic and Google models, so different agents behave like different people.</span></li>
             </ul>
             <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill" target="_blank" rel="noopener">View on GitHub →</a>
+              <a class="lnk" href="https://github.com/rohitpatill/Symposium" target="_blank" rel="noopener">View on GitHub →</a>
             </div>
           </div>
           <div class="entry-aside">
@@ -239,7 +245,7 @@
               <li><span>Shipped as a <strong>.dxt desktop extension</strong> — install in one click, no setup.</span></li>
             </ul>
             <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill" target="_blank" rel="noopener">View on GitHub →</a>
+              <a class="lnk" href="https://github.com/rohitpatill/codecrafter-mcp-server" target="_blank" rel="noopener">View on GitHub →</a>
             </div>
           </div>
           <div class="entry-aside">
@@ -308,7 +314,7 @@
               <li><span>An <strong>OpenAI-powered chatbot</strong> for farmer queries and support.</span></li>
             </ul>
             <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill" target="_blank" rel="noopener">View on GitHub →</a>
+              <a class="lnk" href="https://play.google.com/store/apps/details?id=com.cropconnect&pcampaignid=web_share" target="_blank" rel="noopener">View on Google Play →</a>
             </div>
           </div>
           <div class="entry-aside">
@@ -367,7 +373,7 @@
             <div class="entry-head">
               <span class="enum">№ 07</span>
               <h3 class="etitle">Understanding Anything</h3>
-              <span class="eyear">2025 · agent skill</span>
+              <span class="eyear">2026 · agent skill</span>
               <span class="etoggle"></span>
             </div>
             <div class="entry-body"><div class="inner"><div class="entry-content">
@@ -397,48 +403,15 @@
             </div></div></div>
           </article>
 
-          <!-- MedSymptomGPT -->
-          <article class="entry">
-            <div class="entry-head">
-              <span class="enum">№ 08</span>
-              <h3 class="etitle">MedSymptomGPT</h3>
-              <span class="eyear">2024 · open source</span>
-              <span class="etoggle"></span>
-            </div>
-            <div class="entry-body"><div class="inner"><div class="entry-content">
-              <div class="entry-main">
-                <p class="entry-lede">A small language model, fine-tuned to reason about medicine.</p>
-                <p class="entry-desc">A fine-tuning experiment: I trained DistilGPT-2 on a medical dataset to predict likely symptoms from a disease name, wrapped in a simple interactive UI.</p>
-                <ul class="fl">
-                  <li><span><strong>Fine-tuned DistilGPT-2</strong> on a curated medical corpus for disease → symptom prediction.</span></li>
-                  <li><span><strong>Streamlit interface</strong> for instant, no-friction querying.</span></li>
-                  <li><span>Built on <strong>PyTorch + Transformers</strong>, trained in Google Colab.</span></li>
-                </ul>
-                <div class="entry-actions">
-                  <a class="lnk" href="https://github.com/rohitpatill" target="_blank" rel="noopener">View on GitHub →</a>
-                </div>
-              </div>
-              <div class="entry-aside">
-                <div class="tags"><span class="tag">Fine-tuning</span><span class="tag">PyTorch</span><span class="tag">Streamlit</span></div>
-                <div class="aside-card">
-                  <div class="at">model</div>
-                  <div class="stack-row"><span class="nm">Base</span><span class="ds">DistilGPT-2</span></div>
-                  <div class="stack-row"><span class="nm">Task</span><span class="ds">disease → symptoms</span></div>
-                  <div class="stack-row"><span class="nm">Stack</span><span class="ds">Transformers</span></div>
-                </div>
-              </div>
-            </div></div></div>
-          </article>
-
         </div>
       </div>
 
     </div>
     <button class="more-btn" id="moreBtn" aria-expanded="false">
-      <span class="ml">Show 3 more projects</span>
+      <span class="ml">Show 2 more projects</span>
       <span class="mc">+</span>
     </button>
-    <p class="rv mono" style="margin-top:30px; color:var(--ink-3); font-size:13px;">A selection — the 50+ MCP servers, 50+ agents and 100+ pipelines didn't all make the list.</p>
+    <p class="rv mono" style="margin-top:30px; color:var(--ink-3); font-size:13px;">A selection — the 20+ MCP servers, 30+ agents and 50+ pipelines didn't all make the list.</p>
   </div>
 </section>
 
@@ -589,6 +562,24 @@
     </div>
   </div>
 </footer>
+
+<template id="__bundler_thumbnail" data-bg-color="#F4F0E7">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <g stroke="#0F7A52" stroke-width="6" opacity="0.4">
+      <line x1="600" y1="400" x2="360" y2="250"/>
+      <line x1="600" y1="400" x2="860" y2="250"/>
+      <line x1="600" y1="400" x2="340" y2="560"/>
+      <line x1="600" y1="400" x2="880" y2="560"/>
+      <line x1="600" y1="400" x2="600" y2="200"/>
+    </g>
+    <circle cx="600" cy="400" r="38" fill="#0F7A52"/>
+    <circle cx="360" cy="250" r="20" fill="#0F7A52"/>
+    <circle cx="860" cy="250" r="20" fill="#E5481F"/>
+    <circle cx="340" cy="560" r="20" fill="#E5481F"/>
+    <circle cx="880" cy="560" r="22" fill="#0F7A52"/>
+    <circle cx="600" cy="200" r="16" fill="#0F7A52"/>
+  </svg>
+</template>
 
 <div id="tweaks-root"></div>
 

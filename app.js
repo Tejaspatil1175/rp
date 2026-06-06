@@ -67,6 +67,25 @@
     }, 2600);
   }
 
+  /* ---- portrait: warm shimmer until the image is ready ---- */
+  const portraitPlate = document.getElementById("portraitPlate");
+  if (portraitPlate) {
+    const slot = portraitPlate.querySelector("image-slot");
+    const url = slot && slot.getAttribute("src");
+    const reveal = () => portraitPlate.classList.replace("is-loading", "is-loaded");
+    if (url) {
+      const pre = new Image();
+      pre.onload = reveal;
+      pre.onerror = reveal; // never strand the shimmer if the fetch fails
+      pre.src = url;
+      if (pre.complete) reveal(); // already cached
+    } else {
+      reveal();
+    }
+    // failsafe: reveal no later than 6s regardless
+    setTimeout(reveal, 6000);
+  }
+
   /* ---- work entries: accordion ---- */
   document.querySelectorAll(".entry").forEach((entry) => {
     const head = entry.querySelector(".entry-head");
@@ -89,7 +108,7 @@
       const open = workMore.classList.toggle("open");
       moreBtn.classList.toggle("open", open);
       moreBtn.setAttribute("aria-expanded", String(open));
-      moreBtn.querySelector(".ml").textContent = open ? "Show fewer projects" : "Show 3 more projects";
+      moreBtn.querySelector(".ml").textContent = open ? "Show fewer projects" : "Show 2 more projects";
     });
   }
 
