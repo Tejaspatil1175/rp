@@ -28,8 +28,16 @@
 
   const menuBtn = document.querySelector(".menu-btn");
   const closeMenu = () => document.body.classList.remove("nav-open");
-  if (menuBtn) menuBtn.addEventListener("click", () => document.body.classList.toggle("nav-open"));
+  if (menuBtn) menuBtn.addEventListener("click", (e) => { e.stopPropagation(); document.body.classList.toggle("nav-open"); });
   document.querySelectorAll(".bar nav a").forEach((a) => a.addEventListener("click", closeMenu));
+  // tap the scrim / anywhere outside the open sheet to dismiss
+  document.addEventListener("click", (e) => {
+    if (!document.body.classList.contains("nav-open")) return;
+    if (e.target.closest(".bar nav") || e.target.closest(".menu-btn")) return;
+    closeMenu();
+  });
+  // Escape closes it too
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
 
   /* ---- reveal on scroll (with failsafe) ---- */
   let ioFired = false;
