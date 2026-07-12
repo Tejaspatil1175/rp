@@ -1,654 +1,924 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Rohit Patil — AI/ML Engineer</title>
-<meta name="description" content="Rohit Patil — an AI/ML engineer building memory, agents and knowledge systems. A short, personal portfolio." />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css" />
-<style>
-  /* living constellation motif */
-  .dline{ stroke:var(--cobalt); stroke-width:1; opacity:.3; }
-  .dnode{ fill:var(--cobalt); }
-  .dnode.h{ fill:var(--vermil); }
-  .dring{ fill:none; stroke:var(--cobalt); stroke-width:1; opacity:.22; }
-  .dg-pulse{ fill:var(--vermil); }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rohit Patil — AI/ML Engineer</title>
+  <meta name="description"
+    content="Rohit Patil — an AI/ML engineer building memory, agents and knowledge systems. A short, personal portfolio." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* living constellation motif */
+    .dline {
+      stroke: var(--cobalt);
+      stroke-width: 1;
+      opacity: .3;
+    }
+
+    .dnode {
+      fill: var(--cobalt);
+    }
+
+    .dnode.h {
+      fill: var(--vermil);
+    }
+
+    .dring {
+      fill: none;
+      stroke: var(--cobalt);
+      stroke-width: 1;
+      opacity: .22;
+    }
+
+    .dg-pulse {
+      fill: var(--vermil);
+    }
+
+    /* portrait: plain <img> so page scroll is never trapped; grey by default, colour on hover */
+    .portrait-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%);
+      transition: filter .5s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .portrait-img:hover {
+      filter: grayscale(0%);
+    }
+
+    /* touch devices have no hover — show it in colour by default */
+    @media (hover: none) {
+      .portrait-img {
+        filter: grayscale(0%);
+      }
+    }
+
+    /* phone only: cut the big gap between the hero and the About section */
+    @media (max-width: 640px) {
+      .hero {
+        padding-bottom: 24px !important;
+      }
+
+      #about {
+        padding-top: 24px !important;
+        margin-top: 0 !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<!-- ===================== BAR ===================== -->
-<header class="bar">
-  <a class="me" href="#top"><span class="mk"></span>Rohit Patil</a>
-  <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#focus">Focus</a>
-    <a href="#work">Work</a>
-    <a href="#stack">Stack</a>
-    <a href="#beyond">Beyond</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+  <!-- ===================== BAR ===================== -->
+  <header class="bar">
+    <a class="me" href="#top"><span class="mk"></span>Rohit Patil</a>
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#focus">Focus</a>
+      <a href="#work">Work</a>
+      <a href="#stack">Stack</a>
+      <a href="#beyond">Beyond</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
 
-<!-- ===================== HERO ===================== -->
-<section class="hero" id="top">
-  <div class="shell">
-    <div class="runhead">
-      <span>Portfolio</span>
-      <span>AI / ML Engineer</span>
-      <span>Est. 2024</span>
-    </div>
-    <h1>
-      <span class="ln"><span>Rohit</span></span>
-      <span class="ln"><span>Patil</span></span>
-    </h1>
-    <div class="hero-deck">
-      <p class="lead rv">I teach machines to remember, reason, and <em>act.</em></p>
-      <div class="meta rv d1">
-        <p>An AI/ML engineer building what makes AI agents actually capable — memory, orchestration, and the reasoning to carry long, complex work to the finish.</p>
-        <div class="focus-now">
-          <span class="k">Currently into</span><span class="w">agent memory</span>
-        </div>
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="top">
+    <div class="shell">
+      <div class="runhead">
+        <span>Portfolio</span>
+        <span>AI / ML Engineer</span>
+        <span>Est. 2024</span>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== ABOUT ===================== -->
-<section class="sec" id="about">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">01 / Who</span>
-      <h2>The short version of <span class="serif-i">me.</span></h2>
-    </div>
-    <div class="about">
-      <div class="about-grid">
-        <div class="about-portrait rv">
-          <div class="plate is-loading" id="portraitPlate">
-            <image-slot id="portrait" shape="rect" placeholder="Drop a portrait" src="https://avatars.githubusercontent.com/u/125147942?v=4"></image-slot>
-            <div class="shimmer" aria-hidden="true"></div>
-          </div>
-          <div class="platebar"><span class="pl">Fig. 01</span><span>Rohit Patil · Pune, IN</span></div>
-        </div>
-        <div class="about-copy rv d1">
-          <p>I build AI agents that can be <span class="hl">trusted with real, long work</span>.</p>
-          <p>Orchestration and harnesses for long-horizon tasks, complex multi-agent systems, retrieval that genuinely grounds them, and the memory and MCP tooling that sits underneath it all.</p>
-          <p>I care less about models that demo well than about systems that hold up — the same answer on the hundredth run as the first. That's the part I find genuinely fun.</p>
-          <div class="about-now">
-            <span class="nk">Now</span>
-            <span class="nv">For the past two years, building AI at <a href="#" target="_blank" rel="noopener">Indicus Software</a>, Pune.</span>
+      <h1>
+        <span class="ln"><span>Rohit</span></span>
+        <span class="ln"><span>Patil</span></span>
+      </h1>
+      <div class="hero-deck">
+        <p class="lead rv">I teach machines to remember, reason, and <em>act.</em></p>
+        <div class="meta rv d1">
+          <p>An AI/ML engineer building what makes AI agents actually capable — memory, orchestration, and the reasoning
+            to carry long, complex work to the finish.</p>
+          <div class="focus-now">
+            <span class="k">Currently into</span><span class="w">agent memory</span>
           </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== FOCUS / THEMES ===================== -->
-<section class="sec" id="focus">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">02 / Focus</span>
-      <h2>The themes I keep <span class="serif-i">returning</span> to.</h2>
-    </div>
-    <div class="themes rv">
-      <div class="theme">
-        <span class="tnum">a.</span>
-        <span class="tname">Operate</span>
-        <span class="tdesc">The harness: planning, tool-use loops and long-horizon execution that recovers from failure.</span>
+  <!-- ===================== ABOUT ===================== -->
+  <section class="sec" id="about">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">01 / Who</span>
+        <h2>The short version of <span class="serif-i">me.</span></h2>
       </div>
-      <div class="theme">
-        <span class="tnum">b.</span>
-        <span class="tname">Know</span>
-        <span class="tdesc">Context engineering — the right information at the right moment. Where memory, retrieval and graphs live.</span>
-      </div>
-      <div class="theme">
-        <span class="tnum">c.</span>
-        <span class="tname">Act</span>
-        <span class="tdesc">Tool &amp; protocol design (MCP) — how an agent reaches out and changes the world.</span>
-      </div>
-      <div class="theme">
-        <span class="tnum">d.</span>
-        <span class="tname">Hold up</span>
-        <span class="tdesc">Evaluation and reliability — the same answer on the hundredth run as the first.</span>
-      </div>
-      <div class="theme">
-        <span class="tnum">e.</span>
-        <span class="tname">Compound</span>
-        <span class="tdesc">The system learns from itself — each run's outcomes distilled back into the context that drives the next.</span>
-      </div>
-      <div class="theme">
-        <span class="tnum">f.</span>
-        <span class="tname">Restraint</span>
-        <span class="tdesc">Power isn't the point — appropriateness is. Lean cost and latency, real guardrails, a human kept in the loop.</span>
+      <div class="about">
+        <div class="about-grid">
+          <div class="about-portrait rv">
+            <div class="plate" id="portraitPlate">
+              <img id="portrait" class="portrait-img" src="https://avatars.githubusercontent.com/u/125147942?v=4"
+                alt="Rohit Patil" />
+            </div>
+            <div class="platebar"><span class="pl">Fig. 01</span><span>Rohit Patil · Pune, IN</span></div>
+          </div>
+          <div class="about-copy rv d1">
+            <p>I build AI agents that can be <span class="hl">trusted with real, long work</span>.</p>
+            <p>Orchestration and harnesses for long-horizon tasks, complex multi-agent systems, retrieval that genuinely
+              grounds them, and the memory and MCP tooling that sits underneath it all.</p>
+            <p>I care less about models that demo well than about systems that hold up — the same answer on the
+              hundredth run as the first. That's the part I find genuinely fun.</p>
+            <div class="about-now">
+              <span class="nk">Now</span>
+              <span class="nv">Two-plus years shipping AI systems — currently at <a href="#" target="_blank"
+                  rel="noopener">Indicus Software</a>, Pune.</span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== NUMBERS ===================== -->
-<section class="sec" style="border-top:none; padding-top:0;">
-  <div class="shell">
-    <div class="numbers rv">
-      <div class="nk">A rough tally, so far</div>
-      <div class="num-grid">
-        <div class="num-cell"><div class="big">20<em>+</em></div><div class="lb">MCP servers built</div></div>
-        <div class="num-cell"><div class="big">30<em>+</em></div><div class="lb">AI agents built</div></div>
-        <div class="num-cell"><div class="big">50<em>+</em></div><div class="lb">GenAI pipelines</div></div>
-        <div class="num-cell"><div class="big">2<em>+</em></div><div class="lb">Years, and counting</div></div>
+  <!-- ===================== FOCUS / THEMES ===================== -->
+  <section class="sec" id="focus">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">02 / Focus</span>
+        <h2>The themes I keep <span class="serif-i">returning</span> to.</h2>
+      </div>
+      <div class="themes rv">
+        <div class="theme">
+          <span class="tnum">a.</span>
+          <span class="tname">Operate</span>
+          <span class="tdesc">The harness: planning, tool-use loops and long-horizon execution that recovers from
+            failure.</span>
+        </div>
+        <div class="theme">
+          <span class="tnum">b.</span>
+          <span class="tname">Know</span>
+          <span class="tdesc">Context engineering — the right information at the right moment. Where memory, retrieval
+            and graphs live.</span>
+        </div>
+        <div class="theme">
+          <span class="tnum">c.</span>
+          <span class="tname">Act</span>
+          <span class="tdesc">Tool &amp; protocol design (MCP) — how an agent reaches out and changes the world.</span>
+        </div>
+        <div class="theme">
+          <span class="tnum">d.</span>
+          <span class="tname">Hold up</span>
+          <span class="tdesc">Evaluation and reliability — the same answer on the hundredth run as the first.</span>
+        </div>
+        <div class="theme">
+          <span class="tnum">e.</span>
+          <span class="tname">Compound</span>
+          <span class="tdesc">The system learns from itself — each run's outcomes distilled back into the context that
+            drives the next.</span>
+        </div>
+        <div class="theme">
+          <span class="tnum">f.</span>
+          <span class="tname">Restraint</span>
+          <span class="tdesc">Power isn't the point — appropriateness is. Lean cost and latency, real guardrails, a
+            human kept in the loop.</span>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===================== WORK / THE INDEX ===================== -->
-<section class="sec" id="work">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">03 / Work</span>
-      <h2>A few things I've <span class="serif-i">built.</span></h2>
+  <!-- ===================== NUMBERS ===================== -->
+  <section class="sec" style="border-top:none; padding-top:0;">
+    <div class="shell">
+      <div class="numbers rv">
+        <div class="nk">A rough tally, so far</div>
+        <div class="num-grid">
+          <div class="num-cell">
+            <div class="big">40<em>+</em></div>
+            <div class="lb">MCP servers built</div>
+          </div>
+          <div class="num-cell">
+            <div class="big">30<em>+</em></div>
+            <div class="lb">AI agents built</div>
+          </div>
+          <div class="num-cell">
+            <div class="big">80<em>+</em></div>
+            <div class="lb">GenAI pipelines</div>
+          </div>
+          <div class="num-cell">
+            <div class="big">25<em>+</em></div>
+            <div class="lb">POCs delivered</div>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="work-list rv">
+  </section>
 
-      <!-- Symposium -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 01</span>
-          <h3 class="etitle">Symposium</h3>
-          <span class="eyear">2026 · experiment</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">AI agents that think privately and speak socially.</p>
-            <p class="entry-desc">A multi-agent framework built to make a discussion feel like a real room of people — not a tidy sequence of function calls.</p>
-            <ul class="fl">
-              <li><span><strong>A private inner life</strong> — each agent has hidden thoughts, memories, perceptions of the others, and its own motivations.</span></li>
-              <li><span><strong>The floor is earned</strong> — before speaking, an agent decides whether it even wants to, then competes by urgency and social balance. No fixed turn-taking.</span></li>
-              <li><span><strong>Public ≠ private</strong> — what an agent says can deliberately differ from what it's really thinking.</span></li>
-              <li><span><strong>Mix and match</strong> — OpenAI, Anthropic and Google models, so different agents behave like different people.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill/Symposium" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">Multi-agent</span><span class="tag">Social dynamics</span><span class="tag">Multi-model</span></div>
-            <div class="aside-card">
-              <div class="at">a turn, internally</div>
-              <div class="term">
-                <div class="pv">private › "I disagree — but is it worth the friction?"</div>
-                <div class="gr">urgency 0.62 · floor: contested</div>
-                <div class="rd">decision › speak, challenge gently</div>
-                <div class="pub">public › "I see it differently — what if memory, not turn order, drove this?"</div>
-              </div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
+  <!-- ===================== WORK / THE INDEX ===================== -->
+  <section class="sec" id="work">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">03 / Work</span>
+        <h2>A few things I've <span class="serif-i">built.</span></h2>
+      </div>
+      <div class="work-list rv">
 
-      <!-- Smriti -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 02</span>
-          <h3 class="etitle">Smriti</h3>
-          <span class="eyear">2026 · open source</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">A second brain that remembers who you are — not what you saved.</p>
-            <p class="entry-desc">A voice-first AI agent inspired by Andrej Karpathy's "LLM Wiki" pattern. It quietly compiles a living snapshot of your life, relationships and focus through ordinary conversation.</p>
-            <ul class="fl">
-              <li><span>An <strong>identity.md</strong> working memory split into four layers — Core Identity, Life Phase, Events, Active Focus.</span></li>
-              <li><span><strong>Time-based decay</strong> — entries are timestamped, and unreinforced memories sink deeper, the way we actually forget.</span></li>
-              <li><span>A <strong>synaptic knowledge graph</strong> — people and projects as markdown files with permanent 14-digit IDs, linked like Obsidian notes.</span></li>
-              <li><span><strong>Talk or type</strong> — browser voice mode via Gemini Live, or local tools through MCP.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill/Smriti" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
+        <!-- Fluently -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 01</span>
+            <h3 class="etitle">Fluently</h3>
+            <span class="eyear">2026 · live</span>
+            <span class="etoggle"></span>
           </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">Voice-first</span><span class="tag">Knowledge graph</span><span class="tag">MCP</span></div>
-            <div class="aside-card">
-              <div class="at">identity.md · working memory</div>
-              <div class="stack-row"><span class="lv">L1</span><span class="nm">Core Identity</span><span class="ds">permanent</span></div>
-              <div class="stack-row"><span class="lv">L2</span><span class="nm">Life Phase</span><span class="ds">slow</span></div>
-              <div class="stack-row"><span class="lv">L3</span><span class="nm">Events</span><span class="ds">decaying</span></div>
-              <div class="stack-row"><span class="lv">L4</span><span class="nm">Active Focus</span><span class="ds">volatile</span></div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
-
-      <!-- Manthan -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 03</span>
-          <h3 class="etitle">Manthan</h3>
-          <span class="eyear">2026 · multi-agent</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">A council of AI experts, not a single chatbot.</p>
-            <p class="entry-desc">For the hardest decisions, one viewpoint isn't enough. Manthan convenes a panel of expert personas, has each reason through your problem independently, then churns their answers into one stronger verdict.</p>
-            <ul class="fl">
-              <li><span><strong>Each expert, its best model</strong> — an engineer on Gemini, an ethicist on Claude, an economist on GPT. One conversation, many minds, each playing to its strength.</span></li>
-              <li><span><strong>Blind first, then a real debate</strong> — every expert answers without seeing the others (no groupthink), then an optional round two where they read each other and revise or defend.</span></li>
-              <li><span><strong>Synthesis that decides</strong> — a guide agent reads the whole panel and writes one decisive answer for you, surfacing disagreement only where it changes what you should do.</span></li>
-              <li><span><strong>Local-first, your own keys</strong> — no accounts, no cloud; everything runs on your machine with every token and dollar tracked.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill/Manthan" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">Multi-agent</span><span class="tag">Multi-model</span><span class="tag">Local-first</span></div>
-            <div class="aside-card">
-              <div class="at">how the council churns</div>
-              <div class="stack-row"><span class="lv">You</span><span class="nm">Brief</span><span class="ds">one problem</span></div>
-              <div class="stack-row"><span class="lv">Many</span><span class="nm">Experts answer</span><span class="ds">blind · parallel</span></div>
-              <div class="stack-row"><span class="lv">One</span><span class="nm">Synthesis</span><span class="ds">the verdict</span></div>
-              <div class="stack-row"><span class="nm">↻ Debate</span><span class="ds">optional 2nd round</span></div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
-
-      <!-- CodeCrafter -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 04</span>
-          <h3 class="etitle">CodeCrafter</h3>
-          <span class="eyear">2025 · shipped &amp; adopted</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">An MCP server that drops AI straight into your codebase.</p>
-            <p class="entry-desc">A "vibe coding" server with 15+ tools for file operations, code analysis, shell commands and project exploration — packaged as a one-click desktop extension that colleagues and senior devs actually adopted.</p>
-            <ul class="fl">
-              <li><span><strong>20–50% less development time</strong> through AI-driven generation, debugging and documentation.</span></li>
-              <li><span><strong>Syntax-aware editing</strong> and smart file operations, not blind text replacement.</span></li>
-              <li><span><strong>Sandboxed execution</strong> with comprehensive error handling for secure AI workflows.</span></li>
-              <li><span>Shipped as a <strong>.dxt desktop extension</strong> — install in one click, no setup.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill/codecrafter-mcp-server" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">MCP server</span><span class="tag">Node.js</span><span class="tag">Desktop ext</span></div>
-            <div class="aside-card">
-              <div class="at">impact</div>
-              <div class="stack-row"><span class="nm">Dev time</span><span class="ds">−20 to −50%</span></div>
-              <div class="stack-row"><span class="nm">Tools</span><span class="ds">15+</span></div>
-              <div class="stack-row"><span class="nm">Adoption</span><span class="ds">team-wide</span></div>
-              <div class="stack-row"><span class="nm">Install</span><span class="ds">one click</span></div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
-
-      <!-- Hierarchical Memory -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 05</span>
-          <h3 class="etitle">Hierarchical Memory</h3>
-          <span class="eyear">2025 · open source</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">A structured, human-like memory that any agent can plug into.</p>
-            <p class="entry-desc">An MCP server that swaps unstructured text dumps for a rigid four-level memory tree — so an agent files what it learns the way an engineer would.</p>
-            <ul class="fl">
-              <li><span><strong>Four levels</strong> — Core Identity, Projects, Tasks, and granular Micro-logs, all backed by SQLite.</span></li>
-              <li><span><strong>Hybrid search</strong> — 60% semantic meaning blended with 40% keyword ranking, so it finds both exact facts and broad ideas.</span></li>
-              <li><span><strong>Two-step retrieval</strong> — skim the summaries first, pull deep logs only when needed, and the context window never bloats.</span></li>
-              <li><span><strong>Nothing forgotten by accident</strong> — full history is preserved.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://github.com/rohitpatill/mcp-hierarchical-memory" target="_blank" rel="noopener">View on GitHub →</a>
-            </div>
-          </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">MCP server</span><span class="tag">SQLite</span><span class="tag">Hybrid search</span></div>
-            <div class="aside-card">
-              <div class="at">retrieval · 60% semantic / 40% keyword</div>
-              <div class="stack-row"><span class="lv">L1</span><span class="nm">Core Identity</span><span class="ds">facts</span></div>
-              <div class="stack-row" style="padding-left:14px;"><span class="lv">L2</span><span class="nm">Projects</span><span class="ds">scope</span></div>
-              <div class="stack-row" style="padding-left:28px;"><span class="lv">L3</span><span class="nm">Tasks</span><span class="ds">work</span></div>
-              <div class="stack-row" style="padding-left:42px;"><span class="lv">L4</span><span class="nm">Micro-logs</span><span class="ds">snippets</span></div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
-
-      <!-- CropConnect -->
-      <article class="entry">
-        <div class="entry-head">
-          <span class="enum">№ 06</span>
-          <h3 class="etitle">CropConnect</h3>
-          <span class="eyear">2023 · Google Play</span>
-          <span class="etoggle"></span>
-        </div>
-        <div class="entry-body"><div class="inner"><div class="entry-content">
-          <div class="entry-main">
-            <p class="entry-lede">Connecting farmers to buyers — no middlemen.</p>
-            <p class="entry-desc">An Android app that links farmers, consumers, transporters and traders directly, with an AI chatbot for farmer support. My early proof that I could ship something real, end to end.</p>
-            <ul class="fl">
-              <li><span><strong>Four user types</strong> with Firebase Auth and a real-time database backing it all.</span></li>
-              <li><span><strong>Crop listing &amp; management</strong> for farmers; state / city / type filtering for buyers.</span></li>
-              <li><span>An <strong>OpenAI-powered chatbot</strong> for farmer queries and support.</span></li>
-            </ul>
-            <div class="entry-actions">
-              <a class="lnk" href="https://play.google.com/store/apps/details?id=com.cropconnect&pcampaignid=web_share" target="_blank" rel="noopener">View on Google Play →</a>
-            </div>
-          </div>
-          <div class="entry-aside">
-            <div class="tags"><span class="tag">Android</span><span class="tag">Firebase</span><span class="tag">OpenAI</span></div>
-            <div class="aside-card">
-              <div class="at">shipped</div>
-              <div class="stack-row"><span class="nm">Platform</span><span class="ds">Google Play</span></div>
-              <div class="stack-row"><span class="nm">Users</span><span class="ds">4 roles</span></div>
-              <div class="stack-row"><span class="nm">Backend</span><span class="ds">Firebase</span></div>
-            </div>
-          </div>
-        </div></div></div>
-      </article>
-
-      <!-- ===== hidden until expanded ===== -->
-      <div class="work-more" id="workMore">
-        <div class="work-more-inner">
-
-          <!-- Memory MCP -->
-          <article class="entry">
-            <div class="entry-head">
-              <span class="enum">№ 07</span>
-              <h3 class="etitle">Memory MCP</h3>
-              <span class="eyear">2025 · open source</span>
-              <span class="etoggle"></span>
-            </div>
-            <div class="entry-body"><div class="inner"><div class="entry-content">
-              <div class="entry-main">
-                <p class="entry-lede">A lightweight semantic memory an agent can carry anywhere.</p>
-                <p class="entry-desc">A different take on memory from Hierarchical — a featherweight MCP server giving agents a private, local semantic store. Local E5-small-v2 embeddings, a self-contained SQLite database, no cloud vectors.</p>
-                <ul class="fl">
-                  <li><span><strong>Auto-tagged on the way in</strong> — it extracts categories and generates a 384-dim vector from each message's topic.</span></li>
-                  <li><span><strong>Multi-modal retrieval</strong> — cosine similarity for concepts, BM25 full-text for exact strings, plus tag filtering.</span></li>
-                  <li><span>A <strong>deterministic NL time parser</strong> — "yesterday morning" or "first week of last month" become precise ISO boundaries.</span></li>
-                  <li><span><strong>Runs anywhere Node.js does</strong> — fully self-contained, zero external services.</span></li>
-                </ul>
-                <div class="entry-actions">
-                  <a class="lnk" href="https://github.com/rohitpatill/mcp-memory" target="_blank" rel="noopener">View on GitHub →</a>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">The English tutor you can't catch teaching.</p>
+                  <p class="entry-desc">You add the words and phrases you want to use fluently, give the AI a persona,
+                    and just chat. Underneath, a hidden engine weaves your words in and scores how well you use them,
+                    and it keeps a living memory of your life, growing more familiar the more you talk.</p>
+                  <ul class="fl">
+                    <li><span><strong>Invisible pedagogy</strong> — its hidden mission is your vocabulary, but it never
+                        reveals the machinery. It just feels like a friend who picks good topics.</span></li>
+                    <li><span><strong>A judge that never interrupts</strong> — a second model silently scores every
+                        message and picks what you practice next by spaced repetition.</span></li>
+                    <li><span><strong>Memory it curates itself</strong> — living files on who you are and your life,
+                        edited by the agent mid-conversation.</span></li>
+                    <li><span><strong>Real product plumbing</strong> — Google sign-in, per-user isolation, and each
+                        user's own Gemini key encrypted at rest.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://www.fluently.fun" target="_blank" rel="noopener">Visit fluently.fun
+                      →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">Persona agent</span><span class="tag">Full-stack</span><span
+                      class="tag">Live</span></div>
+                  <div class="aside-card">
+                    <div class="at">the arc of one word</div>
+                    <div class="stack-row"><span class="nm">Recognise it</span><span class="ds">12</span></div>
+                    <div class="stack-row"><span class="nm">Use it, clumsy</span><span class="ds">31</span></div>
+                    <div class="stack-row"><span class="nm">Use it, natural</span><span class="ds">68</span></div>
+                    <div class="stack-row"><span class="nm">Yours now</span><span class="ds">94</span></div>
+                  </div>
                 </div>
               </div>
-              <div class="entry-aside">
-                <div class="tags"><span class="tag">MCP server</span><span class="tag">E5-small-v2</span><span class="tag">SQLite</span></div>
-                <div class="aside-card">
-                  <div class="at">search · vector + BM25 + tags</div>
-                  <div class="stack-row"><span class="nm">Embeddings</span><span class="ds">E5-small-v2</span></div>
-                  <div class="stack-row"><span class="nm">Vector</span><span class="ds">384-dim</span></div>
-                  <div class="stack-row"><span class="nm">Retrieval</span><span class="ds">cosine + BM25</span></div>
-                  <div class="stack-row"><span class="nm">Time</span><span class="ds">NL → ISO</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Symposium -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 02</span>
+            <h3 class="etitle">Symposium</h3>
+            <span class="eyear">2026 · experiment</span>
+            <span class="etoggle"></span>
+          </div>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">AI agents that think privately and speak socially.</p>
+                  <p class="entry-desc">A multi-agent framework built to make a discussion feel like a real room of
+                    people — not a tidy sequence of function calls.</p>
+                  <ul class="fl">
+                    <li><span><strong>A private inner life</strong> — each agent has hidden thoughts, memories,
+                        perceptions of the others, and its own motivations.</span></li>
+                    <li><span><strong>The floor is earned</strong> — before speaking, an agent decides whether it even
+                        wants to, then competes by urgency and social balance. No fixed turn-taking.</span></li>
+                    <li><span><strong>Public ≠ private</strong> — what an agent says can deliberately differ from what
+                        it's really thinking.</span></li>
+                    <li><span><strong>Mix and match</strong> — OpenAI, Anthropic and Google models, so different agents
+                        behave like different people.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://github.com/rohitpatill/Symposium" target="_blank" rel="noopener">View
+                      on GitHub →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">Multi-agent</span><span class="tag">Social dynamics</span><span
+                      class="tag">Multi-model</span></div>
+                  <div class="aside-card">
+                    <div class="at">a turn, internally</div>
+                    <div class="term">
+                      <div class="pv">private › "I disagree — but is it worth the friction?"</div>
+                      <div class="gr">urgency 0.62 · floor: contested</div>
+                      <div class="rd">decision › speak, challenge gently</div>
+                      <div class="pub">public › "I see it differently — what if memory, not turn order, drove this?"
+                      </div>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div></div></div>
-          </article>
-
-          <!-- Understanding Anything -->
-          <article class="entry">
-            <div class="entry-head">
-              <span class="enum">№ 08</span>
-              <h3 class="etitle">Understanding Anything</h3>
-              <span class="eyear">2026 · agent skill</span>
-              <span class="etoggle"></span>
             </div>
-            <div class="entry-body"><div class="inner"><div class="entry-content">
-              <div class="entry-main">
-                <p class="entry-lede">Turns "explain this to me" into actually understanding it.</p>
-                <p class="entry-desc">An open-source agent skill that reframes the model from a static textbook into a thinking coach — guiding active comprehension instead of handing over forgettable summaries.</p>
-                <ul class="fl">
-                  <li><span><strong>Questions, not lectures</strong> — short, sharp, calibrated prompts that keep your critical thinking in the driver's seat.</span></li>
-                  <li><span><strong>Frameworks on tap</strong> — First Principles, Systems Thinking, Inversion, Socratic questioning, the Feynman Technique.</span></li>
-                  <li><span><strong>Builds your own mental models</strong> — it challenges assumptions to bridge passive knowledge and real, lasting mastery.</span></li>
-                </ul>
-                <div class="entry-actions">
-                  <a class="lnk" href="https://github.com/rohitpatill/understanding-anything" target="_blank" rel="noopener">View on GitHub →</a>
+          </div>
+        </article>
+
+        <!-- Smriti -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 03</span>
+            <h3 class="etitle">Smriti</h3>
+            <span class="eyear">2026 · open source</span>
+            <span class="etoggle"></span>
+          </div>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">A second brain that remembers who you are — not what you saved.</p>
+                  <p class="entry-desc">A voice-first AI agent inspired by Andrej Karpathy's "LLM Wiki" pattern. It
+                    quietly compiles a living snapshot of your life, relationships and focus through ordinary
+                    conversation.</p>
+                  <ul class="fl">
+                    <li><span>An <strong>identity.md</strong> working memory split into four layers — Core Identity,
+                        Life Phase, Events, Active Focus.</span></li>
+                    <li><span><strong>Time-based decay</strong> — entries are timestamped, and unreinforced memories
+                        sink deeper, the way we actually forget.</span></li>
+                    <li><span>A <strong>synaptic knowledge graph</strong> — people and projects as markdown files with
+                        permanent 14-digit IDs, linked like Obsidian notes.</span></li>
+                    <li><span><strong>Talk or type</strong> — browser voice mode via Gemini Live, or local tools through
+                        MCP.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://github.com/rohitpatill/Smriti" target="_blank" rel="noopener">View on
+                      GitHub →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">Voice-first</span><span class="tag">Knowledge graph</span><span
+                      class="tag">MCP</span></div>
+                  <div class="aside-card">
+                    <div class="at">identity.md · working memory</div>
+                    <div class="stack-row"><span class="lv">L1</span><span class="nm">Core Identity</span><span
+                        class="ds">permanent</span></div>
+                    <div class="stack-row"><span class="lv">L2</span><span class="nm">Life Phase</span><span
+                        class="ds">slow</span></div>
+                    <div class="stack-row"><span class="lv">L3</span><span class="nm">Events</span><span
+                        class="ds">decaying</span></div>
+                    <div class="stack-row"><span class="lv">L4</span><span class="nm">Active Focus</span><span
+                        class="ds">volatile</span></div>
+                  </div>
                 </div>
               </div>
-              <div class="entry-aside">
-                <div class="tags"><span class="tag">Agent skill</span><span class="tag">Learning</span><span class="tag">Reasoning</span></div>
-                <div class="aside-card">
-                  <div class="at">frameworks it draws on</div>
-                  <div class="stack-row"><span class="nm">First Principles</span></div>
-                  <div class="stack-row"><span class="nm">Systems Thinking</span></div>
-                  <div class="stack-row"><span class="nm">Inversion</span></div>
-                  <div class="stack-row"><span class="nm">Socratic</span></div>
-                  <div class="stack-row"><span class="nm">Feynman Technique</span></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Manthan -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 04</span>
+            <h3 class="etitle">Manthan</h3>
+            <span class="eyear">2026 · multi-agent</span>
+            <span class="etoggle"></span>
+          </div>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">A council of AI experts, not a single chatbot.</p>
+                  <p class="entry-desc">For the hardest decisions, one viewpoint isn't enough. Manthan convenes a panel
+                    of expert personas, has each reason through your problem independently, then churns their answers
+                    into one stronger verdict.</p>
+                  <ul class="fl">
+                    <li><span><strong>Each expert, its best model</strong> — an engineer on Gemini, an ethicist on
+                        Claude, an economist on GPT. One conversation, many minds, each playing to its strength.</span>
+                    </li>
+                    <li><span><strong>Blind first, then a real debate</strong> — every expert answers without seeing the
+                        others (no groupthink), then an optional round two where they read each other and revise or
+                        defend.</span></li>
+                    <li><span><strong>Synthesis that decides</strong> — a guide agent reads the whole panel and writes
+                        one decisive answer for you, surfacing disagreement only where it changes what you should
+                        do.</span></li>
+                    <li><span><strong>Local-first, your own keys</strong> — no accounts, no cloud; everything runs on
+                        your machine with every token and dollar tracked.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://github.com/rohitpatill/Manthan" target="_blank" rel="noopener">View on
+                      GitHub →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">Multi-agent</span><span class="tag">Multi-model</span><span
+                      class="tag">Local-first</span></div>
+                  <div class="aside-card">
+                    <div class="at">how the council churns</div>
+                    <div class="stack-row"><span class="lv">You</span><span class="nm">Brief</span><span class="ds">one
+                        problem</span></div>
+                    <div class="stack-row"><span class="lv">Many</span><span class="nm">Experts answer</span><span
+                        class="ds">blind · parallel</span></div>
+                    <div class="stack-row"><span class="lv">One</span><span class="nm">Synthesis</span><span
+                        class="ds">the verdict</span></div>
+                    <div class="stack-row"><span class="nm">↻ Debate</span><span class="ds">optional 2nd round</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div></div></div>
-          </article>
-
-        </div>
-      </div>
-
-    </div>
-    <button class="more-btn" id="moreBtn" aria-expanded="false">
-      <span class="ml">Show 2 more projects</span>
-      <span class="mc">+</span>
-    </button>
-    <p class="rv mono" style="margin-top:30px; color:var(--ink-3); font-size:13px;">A selection — the 20+ MCP servers, 30+ agents and 50+ pipelines didn't all make the list.</p>
-  </div>
-</section>
-
-<!-- ===================== STACK / SKILLS ===================== -->
-<section class="sec" id="stack">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">04 / Stack</span>
-      <h2>What I reach <span class="serif-i">for.</span></h2>
-    </div>
-    <div class="stack rv">
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">a.</span>Agentic AI &amp; Orchestration</div>
-        <div class="gitems">
-          <span>AI harness</span><span>Multi-agent systems</span><span>Context engineering</span><span>Long-horizon execution</span><span>Autonomous reasoning</span><span>Agent memory</span><span>Sub-agents</span><span>Agent coordination</span><span>Agent skills</span><span>Tool orchestration</span><span>Model Context Protocol</span><span>NeoPilot</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">b.</span>RAG &amp; Retrieval</div>
-        <div class="gitems">
-          <span>Advanced RAG</span><span>Multimodal RAG</span><span>Graph RAG</span><span>Hybrid search</span><span>Chunking strategies</span><span>Re-ranking</span><span>Embedding models</span><span>Vector indexing</span><span>ChromaDB</span><span>Pinecone</span><span>Milvus</span><span>pgvector</span><span>FAISS</span><span>E5-small-v2</span><span>BM25</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">c.</span>Knowledge Graphs</div>
-        <div class="gitems">
-          <span>Neo4j</span><span>Graph RAG</span><span>OWL ontology</span><span>RDF</span><span>Doc → graph</span><span>Relationship mapping</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">d.</span>Models &amp; Evaluation</div>
-        <div class="gitems">
-          <span>50+ LLMs evaluated</span><span>OpenAI</span><span>Anthropic Claude</span><span>Google Gemini</span><span>DeepSeek</span><span>Grok</span><span>Qwen</span><span>Kimi</span><span>Open-source LLMs</span><span>Fine-tuning</span><span>Prompting techniques</span><span>Prompt caching</span><span>Cost / token optimization</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">e.</span>Voice, Vision &amp; Multimodal</div>
-        <div class="gitems">
-          <span>Realtime voice APIs</span><span>TTS · STT</span><span>Whisper</span><span>OCR</span><span>Google Vision</span><span>Textract</span><span>Vision / PDF understanding</span><span>Document parsing</span><span>Multimodal chat</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">f.</span>Data &amp; Analysis</div>
-        <div class="gitems">
-          <span>AI-driven data analysis</span><span>Pattern detection</span><span>Data visualization</span><span>Excel / CSV / PDF automation</span><span>Pandas</span><span>NumPy</span><span>spaCy</span><span>Statistical analysis</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">g.</span>Engineering &amp; Platforms</div>
-        <div class="gitems">
-          <span>Python</span><span>JavaScript</span><span>Node.js</span><span>FastAPI</span><span>Express.js</span><span>React.js</span><span>Docker</span><span>REST APIs</span><span>Git / GitHub</span><span>Linux</span><span>SQL · Java</span><span>MongoDB</span><span>MySQL</span><span>Firebase</span><span>AWS S3</span><span>InfluxDB</span>
-        </div>
-      </div>
-      <div class="stack-grp">
-        <div class="glabel"><span class="gn">h.</span>Tools &amp; Workflow</div>
-        <div class="gitems">
-          <span>Claude Code</span><span>Claude Desktop</span><span>Cursor</span><span>Codex</span><span>OpenClaw</span><span>GraphX</span><span>MCP servers</span><span>Agent skills &amp; plugins</span><span>Browser automation</span><span>LangChain</span><span>N8N</span><span>Obsidian</span><span>+ the frontier agent stack, daily</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== METHOD / HOW I THINK ===================== -->
-<section class="sec" id="method">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">05 / Method</span>
-      <h2>How I <span class="serif-i">think</span> about all this.</h2>
-    </div>
-    <div class="howthink">
-      <div class="copy rv">
-        <p>I keep coming back to one idea: a model is only as good as the system around it — what it <em>remembers</em>, how it reasons, and what it can actually carry out.</p>
-        <p>So I build for capability. Memory gives an agent a past; orchestration and a solid harness give it the reach to plan, use tools, and finish a long task. Get those right and intelligence starts to feel dependable.</p>
-      </div>
-      <div class="rv d1">
-        <svg class="diagram" id="methodDiagram" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A living diagram of ideas flowing inward to a central node">
-          <g class="dg-edges"></g>
-          <g class="dg-pulses"></g>
-          <g class="dg-nodes"></g>
-        </svg>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===================== BEYOND / CREDIBILITY ===================== -->
-<section class="sec" id="beyond">
-  <div class="shell">
-    <div class="sec-head rv">
-      <span class="num">06 / Beyond</span>
-      <h2>The rest of the <span class="serif-i">story.</span></h2>
-    </div>
-    <div class="beyond-grid rv">
-      <div class="bcol">
-        <div class="bh">Sharing what I know</div>
-        <ul>
-          <li>
-            <div class="bt">Guest lectures · MES IMCC</div>
-            <div class="bm">
-              For MCA students —<br/>
-              1. Graph Databases (Neo4j).<br/>
-              2. Time Series Databases (InfluxDB).<br/>
-              3. MongoDB.<br/>
-              4. GenAI pipeline building.
             </div>
-          </li>
-          <li>
-            <div class="bt">Internal KSS sessions</div>
-            <div class="bm">
-              1. "Unlock AI" — the journey from next-token prediction to multi-agent systems.<br/>
-              2. Claude Code: AI-Native Development.<br/>
-              3. AI video creation.<br/>
-              4. AI-assisted research.<br/>
-              5. Prompt &amp; context engineering.
+          </div>
+        </article>
+
+        <!-- CodeCrafter -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 05</span>
+            <h3 class="etitle">CodeCrafter</h3>
+            <span class="eyear">2025 · shipped &amp; adopted</span>
+            <span class="etoggle"></span>
+          </div>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">An MCP server that drops AI straight into your codebase.</p>
+                  <p class="entry-desc">A "vibe coding" server with 15+ tools for file operations, code analysis, shell
+                    commands and project exploration — packaged as a one-click desktop extension that colleagues and
+                    senior devs actually adopted.</p>
+                  <ul class="fl">
+                    <li><span><strong>20–50% less development time</strong> through AI-driven generation, debugging and
+                        documentation.</span></li>
+                    <li><span><strong>Syntax-aware editing</strong> and smart file operations, not blind text
+                        replacement.</span></li>
+                    <li><span><strong>Sandboxed execution</strong> with comprehensive error handling for secure AI
+                        workflows.</span></li>
+                    <li><span>Shipped as a <strong>.dxt desktop extension</strong> — install in one click, no
+                        setup.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://github.com/rohitpatill/codecrafter-mcp-server" target="_blank"
+                      rel="noopener">View on GitHub →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">MCP server</span><span class="tag">Node.js</span><span
+                      class="tag">Desktop ext</span></div>
+                  <div class="aside-card">
+                    <div class="at">impact</div>
+                    <div class="stack-row"><span class="nm">Dev time</span><span class="ds">−20 to −50%</span></div>
+                    <div class="stack-row"><span class="nm">Tools</span><span class="ds">15+</span></div>
+                    <div class="stack-row"><span class="nm">Adoption</span><span class="ds">team-wide</span></div>
+                    <div class="stack-row"><span class="nm">Install</span><span class="ds">one click</span></div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </li>
-        </ul>
+          </div>
+        </article>
+
+        <!-- Hierarchical Memory -->
+        <article class="entry">
+          <div class="entry-head">
+            <span class="enum">№ 06</span>
+            <h3 class="etitle">Hierarchical Memory</h3>
+            <span class="eyear">2025 · open source</span>
+            <span class="etoggle"></span>
+          </div>
+          <div class="entry-body">
+            <div class="inner">
+              <div class="entry-content">
+                <div class="entry-main">
+                  <p class="entry-lede">A structured, human-like memory that any agent can plug into.</p>
+                  <p class="entry-desc">An MCP server that swaps unstructured text dumps for a rigid four-level memory
+                    tree — so an agent files what it learns the way an engineer would.</p>
+                  <ul class="fl">
+                    <li><span><strong>Four levels</strong> — Core Identity, Projects, Tasks, and granular Micro-logs,
+                        all backed by SQLite.</span></li>
+                    <li><span><strong>Hybrid search</strong> — 60% semantic meaning blended with 40% keyword ranking, so
+                        it finds both exact facts and broad ideas.</span></li>
+                    <li><span><strong>Two-step retrieval</strong> — skim the summaries first, pull deep logs only when
+                        needed, and the context window never bloats.</span></li>
+                    <li><span><strong>Nothing forgotten by accident</strong> — full history is preserved.</span></li>
+                  </ul>
+                  <div class="entry-actions">
+                    <a class="lnk" href="https://github.com/rohitpatill/mcp-hierarchical-memory" target="_blank"
+                      rel="noopener">View on GitHub →</a>
+                  </div>
+                </div>
+                <div class="entry-aside">
+                  <div class="tags"><span class="tag">MCP server</span><span class="tag">SQLite</span><span
+                      class="tag">Hybrid search</span></div>
+                  <div class="aside-card">
+                    <div class="at">retrieval · 60% semantic / 40% keyword</div>
+                    <div class="stack-row"><span class="lv">L1</span><span class="nm">Core Identity</span><span
+                        class="ds">facts</span></div>
+                    <div class="stack-row" style="padding-left:14px;"><span class="lv">L2</span><span
+                        class="nm">Projects</span><span class="ds">scope</span></div>
+                    <div class="stack-row" style="padding-left:28px;"><span class="lv">L3</span><span
+                        class="nm">Tasks</span><span class="ds">work</span></div>
+                    <div class="stack-row" style="padding-left:42px;"><span class="lv">L4</span><span
+                        class="nm">Micro-logs</span><span class="ds">snippets</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ===== hidden until expanded ===== -->
+        <div class="work-more" id="workMore">
+          <div class="work-more-inner">
+
+            <!-- CropConnect -->
+            <article class="entry">
+              <div class="entry-head">
+                <span class="enum">№ 07</span>
+                <h3 class="etitle">CropConnect</h3>
+                <span class="eyear">2023 · Google Play</span>
+                <span class="etoggle"></span>
+              </div>
+              <div class="entry-body">
+                <div class="inner">
+                  <div class="entry-content">
+                    <div class="entry-main">
+                      <p class="entry-lede">Connecting farmers to buyers — no middlemen.</p>
+                      <p class="entry-desc">An Android app that links farmers, consumers, transporters and traders
+                        directly, with an AI chatbot for farmer support. My early proof that I could ship something
+                        real, end to end.</p>
+                      <ul class="fl">
+                        <li><span><strong>Four user types</strong> with Firebase Auth and a real-time database backing
+                            it all.</span></li>
+                        <li><span><strong>Crop listing &amp; management</strong> for farmers; state / city / type
+                            filtering for buyers.</span></li>
+                        <li><span>An <strong>OpenAI-powered chatbot</strong> for farmer queries and support.</span></li>
+                      </ul>
+                      <div class="entry-actions">
+                        <a class="lnk"
+                          href="https://play.google.com/store/apps/details?id=com.cropconnect&pcampaignid=web_share"
+                          target="_blank" rel="noopener">View on Google Play →</a>
+                      </div>
+                    </div>
+                    <div class="entry-aside">
+                      <div class="tags"><span class="tag">Android</span><span class="tag">Firebase</span><span
+                          class="tag">OpenAI</span></div>
+                      <div class="aside-card">
+                        <div class="at">shipped</div>
+                        <div class="stack-row"><span class="nm">Platform</span><span class="ds">Google Play</span></div>
+                        <div class="stack-row"><span class="nm">Users</span><span class="ds">4 roles</span></div>
+                        <div class="stack-row"><span class="nm">Backend</span><span class="ds">Firebase</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Memory MCP -->
+            <article class="entry">
+              <div class="entry-head">
+                <span class="enum">№ 08</span>
+                <h3 class="etitle">Memory MCP</h3>
+                <span class="eyear">2025 · open source</span>
+                <span class="etoggle"></span>
+              </div>
+              <div class="entry-body">
+                <div class="inner">
+                  <div class="entry-content">
+                    <div class="entry-main">
+                      <p class="entry-lede">A lightweight semantic memory an agent can carry anywhere.</p>
+                      <p class="entry-desc">A different take on memory from Hierarchical — a featherweight MCP server
+                        giving agents a private, local semantic store. Local E5-small-v2 embeddings, a self-contained
+                        SQLite database, no cloud vectors.</p>
+                      <ul class="fl">
+                        <li><span><strong>Auto-tagged on the way in</strong> — it extracts categories and generates a
+                            384-dim vector from each message's topic.</span></li>
+                        <li><span><strong>Multi-modal retrieval</strong> — cosine similarity for concepts, BM25
+                            full-text for exact strings, plus tag filtering.</span></li>
+                        <li><span>A <strong>deterministic NL time parser</strong> — "yesterday morning" or "first week
+                            of last month" become precise ISO boundaries.</span></li>
+                        <li><span><strong>Runs anywhere Node.js does</strong> — fully self-contained, zero external
+                            services.</span></li>
+                      </ul>
+                      <div class="entry-actions">
+                        <a class="lnk" href="https://github.com/rohitpatill/mcp-memory" target="_blank"
+                          rel="noopener">View on GitHub →</a>
+                      </div>
+                    </div>
+                    <div class="entry-aside">
+                      <div class="tags"><span class="tag">MCP server</span><span class="tag">E5-small-v2</span><span
+                          class="tag">SQLite</span></div>
+                      <div class="aside-card">
+                        <div class="at">search · vector + BM25 + tags</div>
+                        <div class="stack-row"><span class="nm">Embeddings</span><span class="ds">E5-small-v2</span>
+                        </div>
+                        <div class="stack-row"><span class="nm">Vector</span><span class="ds">384-dim</span></div>
+                        <div class="stack-row"><span class="nm">Retrieval</span><span class="ds">cosine + BM25</span>
+                        </div>
+                        <div class="stack-row"><span class="nm">Time</span><span class="ds">NL → ISO</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Understanding Anything -->
+            <article class="entry">
+              <div class="entry-head">
+                <span class="enum">№ 09</span>
+                <h3 class="etitle">Understanding Anything</h3>
+                <span class="eyear">2026 · agent skill</span>
+                <span class="etoggle"></span>
+              </div>
+              <div class="entry-body">
+                <div class="inner">
+                  <div class="entry-content">
+                    <div class="entry-main">
+                      <p class="entry-lede">Turns "explain this to me" into actually understanding it.</p>
+                      <p class="entry-desc">An open-source agent skill that reframes the model from a static textbook
+                        into a thinking coach — guiding active comprehension instead of handing over forgettable
+                        summaries.</p>
+                      <ul class="fl">
+                        <li><span><strong>Questions, not lectures</strong> — short, sharp, calibrated prompts that keep
+                            your critical thinking in the driver's seat.</span></li>
+                        <li><span><strong>Frameworks on tap</strong> — First Principles, Systems Thinking, Inversion,
+                            Socratic questioning, the Feynman Technique.</span></li>
+                        <li><span><strong>Builds your own mental models</strong> — it challenges assumptions to bridge
+                            passive knowledge and real, lasting mastery.</span></li>
+                      </ul>
+                      <div class="entry-actions">
+                        <a class="lnk" href="https://github.com/rohitpatill/understanding-anything" target="_blank"
+                          rel="noopener">View on GitHub →</a>
+                      </div>
+                    </div>
+                    <div class="entry-aside">
+                      <div class="tags"><span class="tag">Agent skill</span><span class="tag">Learning</span><span
+                          class="tag">Reasoning</span></div>
+                      <div class="aside-card">
+                        <div class="at">frameworks it draws on</div>
+                        <div class="stack-row"><span class="nm">First Principles</span></div>
+                        <div class="stack-row"><span class="nm">Systems Thinking</span></div>
+                        <div class="stack-row"><span class="nm">Inversion</span></div>
+                        <div class="stack-row"><span class="nm">Socratic</span></div>
+                        <div class="stack-row"><span class="nm">Feynman Technique</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
       </div>
-      <div class="bcol">
-        <div class="bh">Competitions</div>
-        <ul>
-          <li>
-            <div class="bt">Winner · Idea X Ignition</div>
-            <div class="bm">PCCOE, Pune.</div>
-          </li>
-          <li>
-            <div class="bt">Winner · Case Study</div>
-            <div class="bm">Wadia College, Pune.</div>
-          </li>
-          <li>
-            <div class="bt">Runner-up · On-Spot Creativity</div>
-            <div class="bm">IIMS, Pune.</div>
-          </li>
-        </ul>
+      <button class="more-btn" id="moreBtn" aria-expanded="false">
+        <span class="ml">Show 3 more projects</span>
+        <span class="mc">+</span>
+      </button>
+      <p class="rv mono" style="margin-top:30px; color:var(--ink-3); font-size:13px;">A selection — the 20+ MCP servers,
+        30+ agents and 50+ pipelines didn't all make the list.</p>
+    </div>
+  </section>
+
+  <!-- ===================== STACK / SKILLS ===================== -->
+  <section class="sec" id="stack">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">04 / Stack</span>
+        <h2>What I reach <span class="serif-i">for.</span></h2>
       </div>
-      <div class="bcol">
-        <div class="bh">On the field</div>
-        <ul>
-          <li>
-            <div class="bt">Gold Medal · High Jump</div>
-            <div class="bm"><span class="gold">North Maharashtra University.</span></div>
-          </li>
-          <li>
-            <div class="bt">Division level</div>
-            <div class="bm">Represented in Chess, High Jump and Judo.</div>
-          </li>
-        </ul>
+      <div class="stack rv">
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">a.</span>Agentic AI &amp; Orchestration</div>
+          <div class="gitems">
+            <span>AI harness</span><span>Multi-agent systems</span><span>Loop engineering</span><span>Context
+              engineering</span><span>Long-horizon execution</span><span>Autonomous reasoning</span><span>Agent
+              memory</span><span>Sub-agents</span><span>Agent coordination</span><span>Agent skills</span><span>Tool
+              orchestration</span><span>Model Context Protocol</span><span>NeoPilot</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">b.</span>RAG &amp; Retrieval</div>
+          <div class="gitems">
+            <span>Advanced RAG</span><span>Multimodal RAG</span><span>Graph RAG</span><span>Hybrid
+              search</span><span>Chunking strategies</span><span>Re-ranking</span><span>Embedding
+              models</span><span>Vector
+              indexing</span><span>ChromaDB</span><span>Pinecone</span><span>Milvus</span><span>pgvector</span><span>FAISS</span><span>E5-small-v2</span><span>BM25</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">c.</span>Knowledge Graphs</div>
+          <div class="gitems">
+            <span>Neo4j</span><span>Graph RAG</span><span>Causal graphs</span><span>OWL
+              ontology</span><span>RDF</span><span>Doc → graph</span><span>Relationship mapping</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">d.</span>Models &amp; Evaluation</div>
+          <div class="gitems">
+            <span>50+ LLMs evaluated</span><span>OpenAI</span><span>Anthropic Claude</span><span>Google
+              Gemini</span><span>DeepSeek</span><span>Grok</span><span>Qwen</span><span>Kimi</span><span>Open-source
+              LLMs</span><span>Fine-tuning</span><span>Prompting techniques</span><span>Prompt caching</span><span>Cost
+              / token optimization</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">e.</span>Voice, Vision &amp; Multimodal</div>
+          <div class="gitems">
+            <span>Realtime voice APIs</span><span>TTS · STT</span><span>Whisper</span><span>OCR</span><span>Google
+              Vision</span><span>Textract</span><span>Vision / PDF understanding</span><span>Document
+              parsing</span><span>Multimodal chat</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">f.</span>Data &amp; Analysis</div>
+          <div class="gitems">
+            <span>AI-driven data analysis</span><span>Pattern detection</span><span>Data visualization</span><span>Excel
+              / CSV / PDF automation</span><span>Pandas</span><span>NumPy</span><span>spaCy</span><span>Statistical
+              analysis</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">g.</span>Engineering &amp; Platforms</div>
+          <div class="gitems">
+            <span>Python</span><span>JavaScript</span><span>Node.js</span><span>FastAPI</span><span>Express.js</span><span>React.js</span><span>Docker</span><span>REST
+              APIs</span><span>Git / GitHub</span><span>Linux</span><span>SQL ·
+              Java</span><span>MongoDB</span><span>MySQL</span><span>Firebase</span><span>AWS
+              S3</span><span>InfluxDB</span>
+          </div>
+        </div>
+        <div class="stack-grp">
+          <div class="glabel"><span class="gn">h.</span>Tools &amp; Workflow</div>
+          <div class="gitems">
+            <span>Claude Code</span><span>Claude
+              Desktop</span><span>Cursor</span><span>Codex</span><span>OpenClaw</span><span>GraphX</span><span>MCP
+              servers</span><span>Agent skills &amp; plugins</span><span>Browser
+              automation</span><span>LangChain</span><span>N8N</span><span>Obsidian</span><span>+ the frontier agent
+              stack, daily</span>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-<section class="contact" id="contact">
-  <div class="shell">
-    <span class="kicker dot rv">Say hello</span>
-    <h2 class="rv" style="margin-top:24px;">Let's make<br/>something <span class="serif-i">thoughtful.</span></h2>
-    <div class="row rv d1">
-      <a class="cbtn fill" href="mailto:rohitp2001k@gmail.com">rohitp2001k@gmail.com</a>
-      <a class="cbtn" href="https://linkedin.com/in/rohitpatill" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a class="cbtn" href="https://github.com/rohitpatill" target="_blank" rel="noopener">GitHub ↗</a>
-      <a class="cbtn" href="#top">Back to top ↑</a>
+  </section>
+
+  <!-- ===================== METHOD / HOW I THINK ===================== -->
+  <section class="sec" id="method">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">05 / Method</span>
+        <h2>How I <span class="serif-i">think</span> about all this.</h2>
+      </div>
+      <div class="howthink">
+        <div class="copy rv">
+          <p>I keep coming back to one idea: a model is only as good as the system around it — what it
+            <em>remembers</em>, how it reasons, and what it can actually carry out.
+          </p>
+          <p>So I build for capability. Memory gives an agent a past; orchestration and a solid harness give it the
+            reach to plan, use tools, and finish a long task. Get those right and intelligence starts to feel
+            dependable.</p>
+        </div>
+        <div class="rv d1">
+          <svg class="diagram" id="methodDiagram" viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg"
+            role="img" aria-label="A living diagram of ideas flowing inward to a central node">
+            <g class="dg-edges"></g>
+            <g class="dg-pulses"></g>
+            <g class="dg-nodes"></g>
+          </svg>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<footer class="colophon">
-  <div class="shell">
-    <div class="grid">
-      <span>© 2026 Rohit Patil</span>
-      <span>AI / ML Engineer · Pune, India</span>
-      <span>Designed &amp; built by me, in 2026</span>
+  <!-- ===================== BEYOND / CREDIBILITY ===================== -->
+  <section class="sec" id="beyond">
+    <div class="shell">
+      <div class="sec-head rv">
+        <span class="num">06 / Beyond</span>
+        <h2>The rest of the <span class="serif-i">story.</span></h2>
+      </div>
+      <div class="beyond-grid rv">
+        <div class="bcol">
+          <div class="bh">Sharing what I know</div>
+          <ul>
+            <li>
+              <div class="bt">Guest lectures · MES IMCC</div>
+              <div class="bm">
+                For MCA students —<br />
+                1. Graph Databases (Neo4j).<br />
+                2. Time Series Databases (InfluxDB).<br />
+                3. MongoDB.<br />
+                4. GenAI pipeline building.
+              </div>
+            </li>
+            <li>
+              <div class="bt">Internal KSS sessions</div>
+              <div class="bm">
+                1. "Unlock AI" — the journey from next-token prediction to multi-agent systems.<br />
+                2. Claude Code: AI-Native Development.<br />
+                3. AI video creation.<br />
+                4. AI-assisted research.<br />
+                5. Prompt &amp; context engineering.
+              </div>
+            </li>
+          </ul>
+        </div>
+        <div class="bcol">
+          <div class="bh">Competitions</div>
+          <ul>
+            <li>
+              <div class="bt">Winner · Idea X Ignition</div>
+              <div class="bm">PCCOE, Pune.</div>
+            </li>
+            <li>
+              <div class="bt">Winner · Case Study</div>
+              <div class="bm">Wadia College, Pune.</div>
+            </li>
+            <li>
+              <div class="bt">Runner-up · On-Spot Creativity</div>
+              <div class="bm">IIMS, Pune.</div>
+            </li>
+          </ul>
+        </div>
+        <div class="bcol">
+          <div class="bh">On the field</div>
+          <ul>
+            <li>
+              <div class="bt">Gold Medal · High Jump</div>
+              <div class="bm"><span class="gold">North Maharashtra University.</span></div>
+            </li>
+            <li>
+              <div class="bt">Division level</div>
+              <div class="bm">Represented in Chess, High Jump and Judo.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </div>
-</footer>
+  </section>
+  <section class="contact" id="contact">
+    <div class="shell">
+      <span class="kicker dot rv">Say hello</span>
+      <h2 class="rv" style="margin-top:24px;">Let's make<br />something <span class="serif-i">thoughtful.</span></h2>
+      <div class="row rv d1">
+        <a class="cbtn fill" href="mailto:rohitp2001k@gmail.com">rohitp2001k@gmail.com</a>
+        <a class="cbtn" href="https://linkedin.com/in/rohitpatill" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="cbtn" href="https://github.com/rohitpatill" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="cbtn" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
 
-<template id="__bundler_thumbnail" data-bg-color="#F4F0E7">
-  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
-    <g stroke="#0F7A52" stroke-width="6" opacity="0.4">
-      <line x1="600" y1="400" x2="360" y2="250"/>
-      <line x1="600" y1="400" x2="860" y2="250"/>
-      <line x1="600" y1="400" x2="340" y2="560"/>
-      <line x1="600" y1="400" x2="880" y2="560"/>
-      <line x1="600" y1="400" x2="600" y2="200"/>
-    </g>
-    <circle cx="600" cy="400" r="38" fill="#0F7A52"/>
-    <circle cx="360" cy="250" r="20" fill="#0F7A52"/>
-    <circle cx="860" cy="250" r="20" fill="#E5481F"/>
-    <circle cx="340" cy="560" r="20" fill="#E5481F"/>
-    <circle cx="880" cy="560" r="22" fill="#0F7A52"/>
-    <circle cx="600" cy="200" r="16" fill="#0F7A52"/>
-  </svg>
-</template>
+  <footer class="colophon">
+    <div class="shell">
+      <div class="grid">
+        <span>© 2026 Rohit Patil</span>
+        <span>AI / ML Engineer · Pune, India</span>
+        <span>Designed &amp; built by me, in 2026</span>
+      </div>
+    </div>
+  </footer>
 
-<div id="tweaks-root"></div>
+  <template id="__bundler_thumbnail" data-bg-color="#F4F0E7">
+    <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#0F7A52" stroke-width="6" opacity="0.4">
+        <line x1="600" y1="400" x2="360" y2="250" />
+        <line x1="600" y1="400" x2="860" y2="250" />
+        <line x1="600" y1="400" x2="340" y2="560" />
+        <line x1="600" y1="400" x2="880" y2="560" />
+        <line x1="600" y1="400" x2="600" y2="200" />
+      </g>
+      <circle cx="600" cy="400" r="38" fill="#0F7A52" />
+      <circle cx="360" cy="250" r="20" fill="#0F7A52" />
+      <circle cx="860" cy="250" r="20" fill="#E5481F" />
+      <circle cx="340" cy="560" r="20" fill="#E5481F" />
+      <circle cx="880" cy="560" r="22" fill="#0F7A52" />
+      <circle cx="600" cy="200" r="16" fill="#0F7A52" />
+    </svg>
+  </template>
 
-<script src="image-slot.js"></script>
-<script src="diagram.js"></script>
-<script src="app.js"></script>
-<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<script type="text/babel" src="tweaks-panel.jsx"></script>
-<script type="text/babel" src="tweaks-app.jsx"></script>
+  <div id="tweaks-root"></div>
+
+  <script src="image-slot.js"></script>
+  <script src="diagram.js"></script>
+  <script src="app.js"></script>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+    integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+    integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+    crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+    integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+    crossorigin="anonymous"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="tweaks-app.jsx"></script>
 </body>
+
 </html>
